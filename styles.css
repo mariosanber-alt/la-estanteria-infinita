@@ -581,3 +581,10 @@ body.fire-full { overflow: hidden; }
   .car.v .car-track figure { flex-basis: 140px; }
 }
 @media (prefers-reduced-motion: reduce) { .soon-bg img { transition: none; } }
+
+/* botones de compra en el anuncio de un libro ya publicado */
+.soon-buy { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+.soon .soon-buy .buy { background: #f0c066; color: #1a1206; border: 1px solid #f0c066; }
+.soon .soon-buy .buy:hover { background: #ffd58a; }
+.soon .soon-buy .buy.alt { background: transparent; color: #f0c066; }
+.soon .soon-buy .buy.alt:hover { background: rgba(240, 192, 102, .16); }

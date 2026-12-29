@@ -5,11 +5,20 @@
   var form = document.getElementById('f');
   var cfg = window.PAGO;
   var err = document.getElementById('err');
+  var raiz = location.href.replace(/laminas\/.*$/, '');
+  var acepto = document.createElement('label');
+  acepto.style.cssText = 'display:block;margin:8px 0;font-size:.85rem;text-align:left';
+  acepto.innerHTML = '<input type="checkbox" id="acepto" style="width:auto;margin:0 8px 0 0">Acepto las <a style="color:#f0c066" href="' + raiz + 'condiciones.html">condiciones de venta</a> y la <a style="color:#f0c066" href="' + raiz + 'privacidad.html">política de privacidad</a>. Pido que se me envíe antes de 14 días y sé que, una vez enviado, pierdo el derecho de desistimiento.';
+  form.insertBefore(acepto, form.querySelector('button'));
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = document.getElementById('email').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       err.textContent = 'Revisa el correo: parece incompleto.';
+      return;
+    }
+    if (!document.getElementById('acepto').checked) {
+      err.textContent = 'Marca la casilla de las condiciones para continuar.';
       return;
     }
     err.textContent = '';
